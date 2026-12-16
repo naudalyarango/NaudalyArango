@@ -129,10 +129,9 @@ window.INHALT = {
        explicas psicología en reels. Aquí van tus estudios, certificados y
        por qué elegirte a ti. */
     parrafos: [
-      "Soy psicóloga, apasionada por comprender el comportamiento humano, las emociones y los procesos que nos permiten adaptarnos y transformarnos.",
-      "He encontrado en la aviación un campo fascinante para conectar la psicología con el factor humano, especialmente en el bienestar emocional, la gestión de la fatiga, la adaptación a las exigencias del entorno aeronáutico y la salud mental de quienes hacen posible cada vuelo.",
-      "Mi propósito es acercar la psicología al mundo de la aviación, promoviendo una cultura de bienestar, autocuidado y conciencia emocional, donde cuidar de las personas también sea parte fundamental de la seguridad aérea.",
-      "Creo en una psicología cercana, humana y consciente, que permita comprendernos mejor para vivir, trabajar y volar con mayor bienestar."
+      "Mi camino me ha llevado a conectar dos mundos que forman parte de mí: la psicología y la aviación. Dos pasiones que, desde lugares distintos, me han enseñado que detrás de cada vuelo, cada experiencia y cada transformación, siempre hay una persona.",
+      "Hoy quiero unir esos dos caminos para llevar la psicología más allá de los espacios convencionales, creando lugares donde el bienestar, la salud mental y el factor humano tengan un lugar protagonista.",
+      "Creo en la importancia de sentirnos escuchados, comprendidos y acompañados. Por eso, quiero que este espacio sea también un lugar donde puedas sentirte en casa."
     ],
     /* Aparece solo con tituloConfirmado: true. PENDIENTE: tu número real */
     titulo: "Psicóloga · Tarjeta profesional N.º 000000",
