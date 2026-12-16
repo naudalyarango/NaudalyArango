@@ -143,7 +143,7 @@ window.INHALT = {
   paraQuien: {
     /* SUPUESTO: a quién atiendes */
     si: [
-      "Vuelas: en cabina de pasajeros, en cabina de mando o en otro rol a bordo.",
+      "Vuelas: en cabina de pasajeros, en cabina de mando o en otro rol aeronáutico.",
       "Algo te pesa, aunque todavía no sepas ponerle nombre.",
       "Prefieres empezar con una conversación corta antes de decidir cualquier otra cosa."
     ],
