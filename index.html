@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es-CO" data-fase="dia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Naudaly Arango · Psicología para quienes vuelan</title>
+  <meta name="description" content="Un espacio de psicología para tripulantes de cabina, pilotos y quien vive entre vuelos. Pide tu primera conversación con Naudaly Arango.">
+  <!-- Borrador: antes de publicar la página, quita la línea siguiente (ver LEEME.md) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F6EFE6">
+  <meta property="og:title" content="Naudaly Arango · Psicología para quienes vuelan">
+  <meta property="og:description" content="Tú cuidas de todos a bordo. ¿Y a ti quién te cuida?">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23121A33'/%3E%3Cpath d='M50 14 14 30l12 6 4 13 6-9 9 5z' fill='%23E7C98F'/%3E%3C/svg%3E">
+  <script src="inhalt.js"></script>
+  <script>
+    /* Optik wählen: inhalt.js → interruptores.estilo, zum Vorführen ?estilo=1, ?estilo=2 oder ?estilo=3 */
+    (function () {
+      var e = new URLSearchParams(location.search).get("estilo") || ((window.INHALT || {}).interruptores || {}).estilo;
+      e = { "2": "2", "3": "3" }[String(e)] || "1";
+      document.documentElement.setAttribute("data-estilo", e);
+      document.write('<link rel="stylesheet" href="' + ({ "2": "estilo2.css", "3": "estilo3.css" }[e] || "styles.css") + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Flugroute als Lesefortschritt -->
+<div class="ruta" aria-hidden="true"><span class="ruta__linea" id="ruta-linea"></span></div>
+
+<main id="contenido">
+
+  <!-- ============================ 1. ERSTER BILDSCHIRM ============================ -->
+  <section class="hero" id="inicio">
+    <header class="barra">
+      <a class="marca" href="#inicio" aria-label="Naudaly Arango, inicio">
+        <img class="marca__foto" src="img/naudaly-avatar.jpg" alt="" width="40" height="40">
+        <span class="marca__texto">
+          <strong>Naudaly Arango</strong>
+          <small data-marca-linea>Psicología • Aviación</small>
+        </span>
+      </a>
+      <nav class="barra__nav" aria-label="Secciones">
+        <a href="#te-suena">¿Te suena?</a>
+        <a href="#sobre-mi">Quién te recibe</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="boton boton--mini" data-principal href="#check-in">Escribirme</a>
+    </header>
+
+    <div class="hero__rejilla">
+      <div class="hero__visual">
+
+        <!-- Fassung A: Kabinenfenster -->
+        <div class="cabina" id="cabina" aria-hidden="true">
+          <div class="ventana ventana--lado" style="--abierta-n: .26">
+            <div class="ventana__marco"><div class="ventana__cielo"></div><div class="ventana__persiana"><i class="persiana__tirador"></i></div></div>
+          </div>
+          <button class="ventana ventana--centro" id="ventana" type="button" tabindex="-1" aria-hidden="true">
+            <span class="ventana__marco">
+              <span class="ventana__cielo">
+                <span class="cielo__estrellas" id="estrellas"></span>
+                <span class="cielo__astro"></span>
+                <span class="cielo__nube cielo__nube--1"></span>
+                <span class="cielo__nube cielo__nube--2"></span>
+                <span class="cielo__nube cielo__nube--3"></span>
+                <span class="cielo__lejano"></span>
+                <svg class="cielo__ala" viewBox="0 0 200 280" preserveAspectRatio="none" focusable="false">
+                  <defs>
+                    <linearGradient id="ala-g" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="var(--ala-1)"/><stop offset="1" stop-color="var(--ala-2)"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M58 280 138 212l14 2 48 30v36z" fill="url(#ala-g)"/>
+                  <path d="M138 212l6-30 7 1 1 31z" fill="var(--ala-2)"/>
+                  <path d="M92 251l52-34" stroke="var(--ala-3)" stroke-width="1.2" fill="none"/>
+                  <circle class="ala__luz" cx="146" cy="183" r="2.6"/>
+                </svg>
+                <svg class="cielo__avion" viewBox="0 0 720 240" focusable="false">
+                  <defs>
+                    <linearGradient id="estela-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="410" y2="0">
+                      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 153H410" stroke="url(#estela-g)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                  <path d="M168 100 132 34H170L250 100Z" fill="var(--avion-franja)"/>
+                  <path d="M183 81C174 74.5 170 70 170 64.5A6.5 6.5 0 0 1 183 61 6.5 6.5 0 0 1 196 64.5C196 70 192 74.5 183 81Z" fill="var(--avion-corazon, #fff)"/>
+                  <path d="M152 100H598C640 100 676 108 692 122 698 128 692 136 676 139 664 141.5 652 142 640 142H310C250 142 190 124 152 108Z" fill="var(--avion-1)"/>
+                  <path d="M236 134H668C660 139 650 142 640 142H310C283 142 258 139 236 134Z" fill="var(--avion-2)"/>
+                  <path d="M216 124H688" stroke="var(--avion-franja)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <path d="M262 113H594" stroke="var(--avion-ventanas)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 14" fill="none"/>
+                  <path d="M642 108 662 111 674 120 644 118Z" fill="var(--avion-ventanas)"/>
+                  <rect x="612" y="105" width="11" height="24" rx="3.5" fill="none" stroke="var(--avion-3)" stroke-width="1.5"/>
+                  <rect x="242" y="105" width="11" height="24" rx="3.5" fill="none" stroke="var(--avion-3)" stroke-width="1.5"/>
+                  <path d="M178 110 116 126 150 130 238 116Z" fill="var(--avion-2)"/>
+                  <path d="M474 130 392 137 286 202H320Z" fill="var(--avion-1)" stroke="var(--avion-3)" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M286 202 278 178H291L320 202Z" fill="var(--avion-franja)"/>
+                  <path d="M426 138 438 150H460L452 138Z" fill="var(--avion-2)"/>
+                  <rect x="410" y="148" width="68" height="26" rx="13" fill="var(--avion-1)" stroke="var(--avion-3)" stroke-width="1.2"/>
+                  <ellipse cx="475" cy="161" rx="3.5" ry="10.5" fill="var(--avion-3)"/>
+                  <circle class="avion__luz" cx="151" cy="36" r="3.2"/>
+                </svg>
+                <span class="cielo__brillo"></span>
+              </span>
+              <span class="ventana__persiana"><i class="persiana__tirador"></i></span>
+            </span>
+          </button>
+          <div class="ventana ventana--lado" style="--abierta-n: 0">
+            <div class="ventana__marco"><div class="ventana__cielo"></div><div class="ventana__persiana"><i class="persiana__tirador"></i></div></div>
+          </div>
+        </div>
+
+        <!-- Fassung B: Bordkarte (inhalt.js → heroVariante: "pase", oder ?hero=pase) -->
+        <div class="pase" id="pase" aria-hidden="true" hidden>
+          <div class="pase__cuerpo">
+            <div class="pase__cabecera"><span>Pase de abordar</span><span>NA · 001</span></div>
+            <div class="pase__trayecto">
+              <div><small>Desde</small><b>CSN</b><em>Cansancio</em></div>
+              <svg viewBox="0 0 120 24" focusable="false"><path d="M2 12h96" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 5" fill="none"/><path d="M118 12 100 5l4 7-4 7z" fill="currentColor"/></svg>
+              <div><small>Hacia</small><b>CLM</b><em>Calma</em></div>
+            </div>
+            <dl class="pase__datos">
+              <div><dt>Para</dt><dd>Ti</dd></div>
+              <div><dt>Te recibe</dt><dd>Naudaly Arango</dd></div>
+              <div><dt>Puerta</dt><dd>Mensaje directo</dd></div>
+              <div><dt>Abordaje</dt><dd data-reloj>ahora</dd></div>
+            </dl>
+          </div>
+          <div class="pase__talon">
+            <span class="pase__asiento"><small>Asiento</small>1A</span>
+            <span class="pase__barras"></span>
+          </div>
+        </div>
+
+        <p class="hora" aria-live="off">
+          <span class="hora__reloj" data-reloj>—</span>
+          <span class="hora__frase" id="hora-frase"></span>
+        </p>
+      </div>
+
+      <div class="hero__texto">
+        <p class="sobretitulo" data-marca-descripcion>Psicología para quienes vuelan</p>
+        <h1>Tú cuidas de todos a bordo. <em>¿Y a ti quién te cuida?</em></h1>
+        <p class="hero__bajada" id="hero-bajada">Un espacio para tripulantes de cabina, pilotos y quien vive entre vuelos. Para hablar de lo que no cabe en el briefing.</p>
+        <div class="hero__accion">
+          <a class="boton boton--principal" data-principal id="cta-hero" href="#check-in">
+            <span data-boton>Quiero mi primera conversación</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.6L12 20l3-5 4.5 2.5z" fill="currentColor"/></svg>
+          </a>
+          <p class="hero__nota" id="hero-nota">Sin costo y en línea. Me escribes por Instagram.</p>
+          <p class="hero__ayuda" id="hero-ayuda" hidden><a href="#check-in"></a></p>
+        </div>
+        <ul class="sellos" id="sellos"></ul>
+      </div>
+    </div>
+    <a class="hero__sigue" href="#te-suena">¿Te suena?</a>
+  </section>
+
+  <!-- ============================ 2. BITÁCORA ============================ -->
+  <section class="bloque bitacora" id="te-suena">
+    <div class="contenedor bitacora__rejilla">
+      <div class="bitacora__titulo">
+        <p class="sobretitulo">¿Te suena?</p>
+        <h2>Lo que no se ve <em>desde el pasillo</em></h2>
+        <p class="bajada">Desde afuera es el trabajo soñado. Desde adentro, a veces, es esto:</p>
+      </div>
+      <ol class="bitacora__lista">
+        <li><span class="bitacora__sello">04:10 · Aterrizaje</span><p>La ciudad se despierta y tu cuerpo no sabe si desayunar o dormir.</p></li>
+        <li><span class="bitacora__sello">Hotel · Hab. 614</span><p>Cierras la puerta, te quitas la sonrisa junto con el uniforme y ya no queda nada para ti.</p></li>
+        <li><span class="bitacora__sello">23:58 · Videollamada</span><p>Otro cumpleaños que cantaste desde una pantalla.</p></li>
+        <li><span class="bitacora__sello">Cabina de mando</span><p>Dices “todo bien”, porque decir otra cosa se siente como un riesgo.</p></li>
+        <li><span class="bitacora__sello">Día libre</span><p>Por fin en casa, y te sientes de visita en tu propia vida.</p></li>
+      </ol>
+    </div>
+    <p class="bitacora__cierre contenedor">Si algo de esto te sonó, <em>no estás exagerando.</em></p>
+  </section>
+
+  <!-- ============================ 3. CIENCIA (Zahlen mit Quelle) ============================ -->
+  <section class="bloque ciencia" id="ciencia">
+    <div class="contenedor">
+      <p class="sobretitulo">No te lo estás imaginando</p>
+      <h2>Está medido. <em>Y es más común de lo que se dice.</em></h2>
+      <p class="bajada">“Nuestro cerebro tiene un reloj biológico…”. Así empieza uno de mis videos. Para quien vive cruzando husos horarios, ese reloj va muchas veces a destiempo, y el cuerpo y el ánimo lo sienten.</p>
+      <div class="cifras">
+        <article class="cifra">
+          <p class="cifra__numero">2 a 5<small>veces</small></p>
+          <p class="cifra__texto">más frecuentes son los trastornos del sueño, la fatiga y la depresión en tripulantes de cabina que en la población general (entre 2 y 5,6 veces, según la condición y el sexo).</p>
+          <p class="cifra__fuente"><a href="https://doi.org/10.1186/s12889-018-5221-3" target="_blank" rel="noopener">McNeely et al., BMC Public Health, 2018</a> · 5.366 tripulantes de cabina en EE. UU.</p>
+        </article>
+        <article class="cifra">
+          <p class="cifra__numero">56<small>%</small></p>
+          <p class="cifra__texto">de los pilotos encuestados dijo haber evitado atención en salud por miedo a perder su certificado médico.</p>
+          <p class="cifra__fuente"><a href="https://doi.org/10.1097/JOM.0000000000002519" target="_blank" rel="noopener">Hoffman et al., J Occup Environ Med, 2022</a> · 3.765 pilotos en EE. UU.</p>
+        </article>
+        <article class="cifra" data-solo-titulo>
+          <p class="cifra__numero">1 de 8</p>
+          <p class="cifra__texto">pilotos de aerolínea, aproximadamente, superó el umbral de depresión en una encuesta anónima.</p>
+          <p class="cifra__fuente"><a href="https://doi.org/10.1186/s12940-016-0200-6" target="_blank" rel="noopener">Wu et al., Environmental Health, 2016</a> · 233 de 1.848 pilotos (12,6 %)</p>
+        </article>
+      </div>
+      <p class="ciencia__nota">Son encuestas internacionales y de Estados Unidos, con respuestas de los propios tripulantes: muestran qué tan frecuente es, no por qué pasa. No son cifras de Colombia. Hablarlo es el primer paso.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 4. WAS EIN GESPRÄCH SEIN SOLL ============================ -->
+  <section class="bloque conversacion" id="conversacion">
+    <div class="contenedor">
+      <p class="sobretitulo">Una conversación conmigo</p>
+      <h2>Aquí te puedes <em>quitar el uniforme</em></h2>
+      <div class="medallones" id="medallones"></div>
+      <div class="accion">
+        <a class="boton boton--principal" data-principal href="#check-in">
+          <span data-boton>Quiero mi primera conversación</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.6L12 20l3-5 4.5 2.5z" fill="currentColor"/></svg>
+        </a>
+        <p class="accion__nota" data-boton-nota>Sin costo y sin compromiso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 5. ÜBER SIE ============================ -->
+  <section class="bloque sobre" id="sobre-mi">
+    <div class="contenedor sobre__rejilla">
+      <figure class="sobre__foto">
+        <span class="sobre__marco"><img id="sobre-foto" src="img/naudaly-retrato.jpg" alt="Naudaly Arango sonriendo" width="416" height="486"></span>
+      </figure>
+      <div class="sobre__texto">
+        <p class="sobretitulo">Quién te recibe</p>
+        <h2>Bienvenidos <em>a bordo</em></h2>
+        <p class="sobre__saludo" id="sobre-saludo"></p>
+        <p class="sobre__titulo" id="sobre-titulo" hidden></p>
+        <div id="sobre-parrafos"></div>
+        <div class="adorno" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l6.5 2.6L12 20l3-5 4.5 2.5z" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.400-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><i></i></div>
+        <a class="enlace" id="sobre-instagram" href="https://www.instagram.com/nanysarango/" target="_blank" rel="noopener">Ver mis videos en Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 6. FÜR WEN ES IST ============================ -->
+  <section class="bloque encaje" id="para-quien">
+    <div class="contenedor">
+      <p class="sobretitulo">¿Es para ti?</p>
+      <h2>Para quién es <em>y para quién no</em></h2>
+      <div class="encaje__rejilla">
+        <article class="encaje__tarjeta encaje__tarjeta--si"><h3>Es para ti si…</h3><ul id="encaje-si"></ul></article>
+        <article class="encaje__tarjeta encaje__tarjeta--no"><h3>No es el lugar si…</h3><ul id="encaje-no"></ul></article>
+      </div>
+      <p class="encaje__cierre" id="encaje-cierre"></p>
+    </div>
+  </section>
+
+  <!-- ============================ 7. STIMMEN (aus) ============================ -->
+  <section class="bloque testimonios" id="testimonios" hidden>
+    <div class="contenedor">
+      <p class="sobretitulo">Desde la tripulación</p>
+      <h2>Lo que dicen <em>quienes ya hablaron</em></h2>
+      <div class="testimonios__lista" id="testimonios-lista"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 8. ABLAUF ============================ -->
+  <section class="bloque pasos" id="como-funciona">
+    <div class="contenedor">
+      <p class="sobretitulo">Cómo funciona</p>
+      <h2>Así funciona, <em>en tres pasos</em></h2>
+      <ol class="pasos__lista" id="pasos-lista"></ol>
+      <div class="accion">
+        <a class="boton boton--principal" data-principal href="#check-in">
+          <span data-boton>Quiero mi primera conversación</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.6L12 20l3-5 4.5 2.5z" fill="currentColor"/></svg>
+        </a>
+        <p class="accion__nota" data-boton-nota>Sin costo y sin compromiso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 9. PREISE (aus) ============================ -->
+  <section class="bloque precios" id="precios" hidden>
+    <div class="contenedor">
+      <p class="sobretitulo">Tarifas</p>
+      <h2 id="precios-titulo"></h2>
+      <div class="precios__lista" id="precios-lista"></div>
+      <p class="precios__nota" id="precios-nota"></p>
+    </div>
+  </section>
+
+  <!-- ============================ 10. FRAGEN ============================ -->
+  <section class="bloque preguntas" id="preguntas">
+    <div class="contenedor contenedor--estrecho">
+      <p class="sobretitulo">Antes de escribirme</p>
+      <h2>Lo que casi todos <em>se preguntan</em></h2>
+      <div class="preguntas__lista" id="preguntas-lista"></div>
+      <div class="consulta">
+        <img src="img/naudaly-avatar.jpg" alt="" width="56" height="56">
+        <div>
+          <p class="consulta__titulo">¿Te quedó otra pregunta?</p>
+          <p class="consulta__texto">Escríbeme directo y te respondo yo.</p>
+        </div>
+        <a class="enlace" data-cta href="https://ig.me/m/nanysarango" target="_blank" rel="noopener">Escribirme directo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 11. SCHLUSS MIT CHECK-IN ================= -->
+  <section class="final" id="despegue">
+    <div class="final__estrellas" id="final-estrellas" aria-hidden="true"></div>
+    <div class="contenedor contenedor--estrecho">
+      <p class="sobretitulo">Tu turno</p>
+      <h2>Llevas años dando la bienvenida. <em>Hoy la bienvenida es para ti.</em></h2>
+      <p class="bajada" id="final-bajada" data-directo="Escríbeme cuando quieras. Con un “hola” basta.">Tres toques y tu mensaje queda escrito. No tienes que decir tu nombre ni tu aerolínea.</p>
+
+      <!-- Direkter Weg (nur bei botones.destino: "directo") -->
+      <div class="final__directo" id="final-directo" hidden>
+        <a class="boton boton--claro" data-principal href="#check-in">
+          <span data-boton>Quiero mi primera conversación</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.6L12 20l3-5 4.5 2.5z" fill="currentColor"/></svg>
+        </a>
+        <p class="final__o">¿No sabes qué escribir? Responde tres preguntas y la página arma tu mensaje. Sin nombre ni aerolínea.</p>
+      </div>
+
+      <!-- Check-in: drei Fragen, daraus entsteht die Nachricht (Inhalt aus inhalt.js → checkin) -->
+      <form class="tarjeta-check checkin" id="check-in" novalidate>
+        <div class="tarjeta-check__cabecera"><span>Check-in</span><span id="checkin-paso" aria-live="polite">Paso 1 de 3</span></div>
+        <div class="checkin__barra" aria-hidden="true"><i id="checkin-avance"></i></div>
+        <div id="checkin-pasos"></div>
+        <div class="checkin__listo" id="checkin-listo" hidden>
+          <p class="checkin__titulo" id="checkin-listo-titulo" tabindex="-1">Tu mensaje está listo</p>
+          <p class="mensaje-listo__texto" id="mensaje-texto"></p>
+          <a class="boton boton--principal boton--ancho" id="cta-check" href="https://ig.me/m/nanysarango" target="_blank" rel="noopener">
+            <span id="cta-check-texto">Copiar y abrir Instagram</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.6L12 20l3-5 4.5 2.5z" fill="currentColor"/></svg>
+          </a>
+          <p class="checkin__nota" id="checkin-nota"></p>
+          <button class="mensaje-listo__copiar" id="mensaje-copiar" type="button" hidden>Copiar de nuevo</button>
+        </div>
+        <div class="checkin__pie">
+          <button class="checkin__enlace" id="checkin-atras" type="button" hidden>← Atrás</button>
+          <button class="checkin__enlace checkin__enlace--der" id="checkin-saltar" type="button">Seguir →</button>
+        </div>
+        <p class="checkin__privacidad" id="checkin-privacidad"></p>
+        <noscript><p class="checkin__privacidad">Sin JavaScript no se ve el check-in. Escríbeme directo por Instagram: @nanysarango.</p></noscript>
+      </form>
+      <p class="final__nota" id="final-nota">¿Prefieres no responder nada? <a data-cta href="https://ig.me/m/nanysarango" target="_blank" rel="noopener">Escríbeme directo</a>.</p>
+      <p class="final__crisis" id="crisis" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="adorno adorno--pie" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l6.5 2.6L12 20l3-5 4.5 2.5z" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.400-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><i></i></div>
+    <p class="pie__marca">Naudaly Arango</p>
+    <p class="pie__linea" data-marca-linea>Psicología • Aviación</p>
+    <p class="pie__enlaces"><a id="pie-instagram" href="https://www.instagram.com/nanysarango/" target="_blank" rel="noopener">@nanysarango</a></p>
+    <p class="pie__legal" id="pie-legal" hidden></p>
+    <p class="pie__copia">© <span id="anio">2026</span> Naudaly Arango</p>
+  </div>
+</footer>
+
+<!-- Knopf, der beim Scrollen unten stehen bleibt -->
+<div class="fijo" id="fijo" aria-hidden="true">
+  <a class="boton boton--principal boton--ancho" data-principal tabindex="-1" href="#check-in">
+    <span data-boton>Quiero mi primera conversación</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.6L12 20l3-5 4.5 2.5z" fill="currentColor"/></svg>
+  </a>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
