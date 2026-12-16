@@ -129,9 +129,10 @@ window.INHALT = {
        explicas psicología en reels. Aquí van tus estudios, certificados y
        por qué elegirte a ti. */
     parrafos: [
-      "Mi camino me ha llevado a conectar dos mundos que forman parte de mí: la psicología y la aviación. Dos pasiones que, desde lugares distintos, me han enseñado que detrás de cada vuelo, cada experiencia y cada transformación, siempre hay una persona.",
-      "Hoy quiero unir esos dos caminos para llevar la psicología más allá de los espacios convencionales, creando lugares donde el bienestar, la salud mental y el factor humano tengan un lugar protagonista.",
-      "Creo en la importancia de sentirnos escuchados, comprendidos y acompañados. Por eso, quiero que este espacio sea también un lugar donde puedas sentirte en casa."
+      "Psicóloga y Tripulante de cabina. Mi historia ha estado marcada por la curiosidad de comprender al ser humano y la ilusión de encontrar mi lugar en el mundo de la aviación.",
+      "En algún momento descubrí que no tenía que elegir entre esas dos pasiones, sino encontrar la manera de unirlas. Hoy, busco comprender y acompañar a quienes viven esta industria desde adentro.",
+      "Sé que detrás de cada uniforme hay sueños, responsabilidades, emociones, cansancio y también historias que pocas veces encuentran un espacio para ser escuchadas.",
+      "Me apasiona comprender lo que vivimos por dentro, incluso cuando por fuera parece que tenemos que poder con todo."
     ],
     /* Aparece solo con tituloConfirmado: true. PENDIENTE: tu número real */
     titulo: "Psicóloga · Tarjeta profesional N.º 000000",
